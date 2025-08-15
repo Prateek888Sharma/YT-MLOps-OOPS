@@ -1,9 +1,19 @@
 class Chatbook:
+
+    __user_id = 1
     def __init__(self):
+        self.__name = "Default User"  # We want to protect this attribute
+        self.id = Chatbook.__user_id
+        Chatbook.__user_id +=1
         self.username=""
         self.password=""
         self.loggedin=False
-        self.menu()
+        # self.menu()
+
+
+    @staticmethod
+    def set_id(value):
+        Chatbook.__user_id = value
 
     def menu(self):
         user_input=input("""Welcome to Chatbook !. How would you like to proceed :
@@ -24,7 +34,13 @@ class Chatbook:
         elif user_input == "4":
             self.send_msg()
         else:
-            pass
+            print("Bye !")
+
+    def get_name(self):
+        return self.__name
+
+    def set_name(self, value):
+        self.__name = value
 
     def signup(self):
         email=input("enter your email here ->")
@@ -68,4 +84,4 @@ class Chatbook:
         print("\n")
         self.menu()
 
-obj=Chatbook()
+# obj=Chatbook()
